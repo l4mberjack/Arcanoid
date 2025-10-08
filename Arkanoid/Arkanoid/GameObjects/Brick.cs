@@ -1,0 +1,38 @@
+﻿using Arkanoid.Interfaces;
+
+namespace Arkanoid.GameObjects
+{
+    /// <summary>
+    /// Разрушаемый кирпич
+    /// </summary>
+    public class Brick : IGameObject
+    {
+        /// <summary>
+        /// Цвет кирпича
+        /// </summary>
+        public Color Color { get; set; } = Color.Chocolate;
+
+        /// <summary>
+        /// Размер кирпича
+        /// </summary>
+        public Size Size { get; } = new Size(60, 20);
+
+        /// <summary>
+        /// Здоровье кирпича
+        /// </summary>
+        public byte HealthPoint { get; set; } = 1;
+
+        public Point Position { get; private set; }
+
+        public Rectangle Bounds => new Rectangle(Position, Size);
+
+        public void Draw(Graphics g)
+        {
+            using var brush = new SolidBrush(Color);
+            g.FillRectangle(brush, Bounds);
+            g.DrawRectangle(Pens.Black, Bounds);
+        }
+
+        public void Update() => throw new NotImplementedException();
+    }
+}
