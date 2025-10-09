@@ -1,5 +1,4 @@
 ﻿using Arkanoid.Core;
-using Arkanoid.GameObjects;
 
 namespace Arkanoid
 {

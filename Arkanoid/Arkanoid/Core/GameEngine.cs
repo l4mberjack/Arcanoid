@@ -1,8 +1,5 @@
 ﻿using Arkanoid.GameObjects;
 using Arkanoid.Interfaces;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
 
 namespace Arkanoid.Core
 {
