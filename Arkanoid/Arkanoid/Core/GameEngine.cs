@@ -51,6 +51,13 @@ namespace Arkanoid.Core
 
             CheckCollisions(formWidth, formHeight);
             RemoveDestroyedBricks();
+
+            if (bricks.Count == 0)
+            {
+                isRunning = false;
+                MessageBox.Show("Поздравляем! Вы выиграли!", "Victory");
+                Reset(formWidth, formHeight);
+            }
         }
 
         public void MovePaddle(int mouseX) => paddle.MoveTo(mouseX);
@@ -94,7 +101,17 @@ namespace Arkanoid.Core
         {
             if (ball.Bounds.IntersectsWith(paddle.Bounds))
             {
+                ball.Position = new Point(
+                    ball.Position.X,
+                    paddle.Bounds.Top - ball.Radius * 2
+                    );
+
                 ball.BounceVertical();
+
+                // Отскоки
+                int hitPos = (ball.Bounds.X + ball.Bounds.Width / 2) - paddle.Bounds.X;
+                float offset = (float)(hitPos - paddle.Bounds.Width / 2) / (paddle.Bounds.Width / 2);
+                ball.SpeedX += offset * 4f;
             }
 
             foreach (var brick in bricks)
@@ -114,13 +131,22 @@ namespace Arkanoid.Core
                 Reset(formWidth, formHeight);
             }
 
-            // Проверка границ
-            if (ball.Bounds.Left <= 0 || ball.Bounds.Right >= formWidth)
+            // Левый/правый край
+            if (ball.Bounds.Left <= 0)
             {
+                ball.Position = new Point(ball.Radius, ball.Position.Y);
                 ball.BounceHorizontal();
             }
+            else if (ball.Bounds.Right >= formWidth)
+            {
+                ball.Position = new Point(formWidth - ball.Radius, ball.Position.Y);
+                ball.BounceHorizontal();
+            }
+
+            // Верхний край
             if (ball.Bounds.Top <= 0)
             {
+                ball.Position = new Point(ball.Position.X, ball.Radius);
                 ball.BounceVertical();
             }
         }

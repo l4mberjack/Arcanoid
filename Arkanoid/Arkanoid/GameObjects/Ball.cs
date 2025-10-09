@@ -10,7 +10,7 @@ namespace Arkanoid.GameObjects
         /// <summary>
         /// Позиция мяча
         /// </summary>
-        public Point Position { get; private set; }
+        public Point Position { get; set; }
 
         /// <summary>
         /// Радиус мяча
@@ -46,17 +46,6 @@ namespace Arkanoid.GameObjects
                 (int)(Position.X + SpeedX),
                 (int)(Position.Y + SpeedY)
             );
-
-            // Проверка границ экрана
-            if (Position.X - Radius <= 5 || Position.X + Radius >= 780)
-            {
-                SpeedX = -SpeedX;
-
-            }
-            if (Position.Y - Radius <= 0)
-            {
-                SpeedY = -SpeedY;
-            }
         }
 
         public void BounceVertical() => SpeedY = -SpeedY;
@@ -65,7 +54,7 @@ namespace Arkanoid.GameObjects
 
         public void Draw(Graphics g)
         {
-            g.FillEllipse(Brushes.Black, Bounds);
+            g.FillEllipse(Brushes.DarkSalmon, Bounds);
         }
     }
 }
