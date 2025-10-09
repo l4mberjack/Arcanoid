@@ -95,9 +95,9 @@ namespace Arkanoid.Core
 
             var bricksPerRow = formWidth / (brickWidth + spacing);
 
-            for (int row = 0; row < 6; row++)
+            for (var row = 0; row < 6; row++)
             {
-                for (int col = 0; col < bricksPerRow; col++)
+                for (var col = 0; col < bricksPerRow; col++)
                 {
                     var brick = new Brick(new Point(
                         startX + col * (brickWidth + spacing),
@@ -131,8 +131,8 @@ namespace Arkanoid.Core
                 ball.BounceVertical();
 
                 // Отскоки
-                int hitPos = (ball.Bounds.X + ball.Bounds.Width / 2) - paddle.Bounds.X;
-                float offset = (float)(hitPos - paddle.Bounds.Width / 2) / (paddle.Bounds.Width / 2);
+                var hitPos = (ball.Bounds.X + ball.Bounds.Width / 2) - paddle.Bounds.X;
+                var offset = (hitPos - paddle.Bounds.Width / 2) / (paddle.Bounds.Width / 2);
                 ball.SpeedX += offset * 4f;
             }
 

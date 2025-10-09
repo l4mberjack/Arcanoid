@@ -49,7 +49,7 @@ namespace Arkanoid.GameObjects
         public void MoveTo(int mouseX)
         {
             // Центр платформы по X должен совпадать с положением мыши
-            int newX = mouseX - Size.Width / 2;
+            var newX = mouseX - Size.Width / 2;
 
             // Ограничение по размеру окна
             newX = Math.Max(0, Math.Min(newX, 800 - Size.Width));
