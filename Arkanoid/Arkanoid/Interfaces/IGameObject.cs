@@ -1,5 +1,8 @@
 ﻿namespace Arkanoid.Interfaces
 {
+    /// <summary>
+    /// Интерфейс объектов на форме
+    /// </summary>
     public interface IGameObject
     {
         void Update();

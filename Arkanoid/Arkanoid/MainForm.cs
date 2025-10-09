@@ -15,8 +15,7 @@ namespace Arkanoid
 
             initTimer();
 
-            gameEngine = new GameEngine();
-            gameEngine.Reset(ClientSize.Width, ClientSize.Height);
+            gameEngine = new GameEngine(ClientSize.Width, ClientSize.Height);
         }
 
         private void initTimer()

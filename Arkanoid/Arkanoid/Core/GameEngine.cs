@@ -6,6 +6,9 @@ using System.Linq;
 
 namespace Arkanoid.Core
 {
+    /// <summary>
+    /// Класс игрового движка
+    /// </summary>
     public class GameEngine : IGameEngine
     {
         public IEnumerable<IGameObject> Objects => objects;
@@ -18,7 +21,17 @@ namespace Arkanoid.Core
 
         public bool isRunning = false;
 
-        public GameEngine() { }
+        public GameEngine(int formWidth, int formHeight)
+        {
+            paddle = new Paddle(new Point(formWidth / 2 - 50, formHeight - 50));
+
+            ball = new Ball(new Point(formWidth / 2, formHeight - 70));
+
+            objects.Add(paddle);
+            objects.Add(ball);
+
+            CreateBricks(formWidth);
+        }
 
         public void Start() => isRunning = true;
 
