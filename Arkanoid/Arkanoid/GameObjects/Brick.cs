@@ -20,11 +20,16 @@ namespace Arkanoid.GameObjects
         /// <summary>
         /// Здоровье кирпича
         /// </summary>
-        public byte HealthPoint { get; set; } = 1;
+        public int HealthPoint { get; set; } = 1;
 
         public Point Position { get; private set; }
 
         public Rectangle Bounds => new Rectangle(Position, Size);
+
+        public Brick(Point position)
+        {
+            Position = position;
+        }
 
         public void Draw(Graphics g)
         {
@@ -33,6 +38,6 @@ namespace Arkanoid.GameObjects
             g.DrawRectangle(Pens.Black, Bounds);
         }
 
-        public void Update() => throw new NotImplementedException();
+        public void Update() { }
     }
 }

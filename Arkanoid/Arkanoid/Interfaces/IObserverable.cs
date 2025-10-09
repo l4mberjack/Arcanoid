@@ -1,6 +1,6 @@
 ﻿namespace Arkanoid.Interfaces
 {
-    internal interface IObserverable
+    public interface IObserverable
     {
     }
 }

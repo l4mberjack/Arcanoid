@@ -1,5 +1,4 @@
-﻿
-using Arkanoid.Interfaces;
+﻿using Arkanoid.Interfaces;
 
 namespace Arkanoid.GameObjects
 {
@@ -8,28 +7,65 @@ namespace Arkanoid.GameObjects
     /// </summary>
     public class Ball : IGameObject
     {
-        private Point point;
+        /// <summary>
+        /// Позиция мяча
+        /// </summary>
+        public Point Position { get; private set; }
 
         /// <summary>
-        /// Позиция шара по X
+        /// Радиус мяча
         /// </summary>
-        public int PositionX { get; set; }
+        public int Radius { get; } = 8;
 
         /// <summary>
-        /// Позиция шара по Y
+        /// Скорость мяча по X
         /// </summary>
-        public int PositionY { get; set; }
+        public float SpeedX { get; set; } = 4f;
 
-        public Rectangle Bounds => throw new NotImplementedException();
+        /// <summary>
+        /// Скорость мяча по Y
+        /// </summary>
+        public float SpeedY { get; set; } = -4f;
 
-        public Ball(Point point)
+        public Rectangle Bounds => new Rectangle(
+            Position.X - Radius,
+            Position.Y - Radius,
+            Radius * 2,
+            Radius * 2
+        );
+
+        public Ball(Point start)
         {
-            this.point = point;
-            PositionX = point.X;
-            PositionY = point.Y;
+            Position = start;
         }
 
-        public void Update() => throw new NotImplementedException();
-        public void Draw(Graphics g) => throw new NotImplementedException();
+        public void Update()
+        {
+            // Движение мяча
+            Position = new Point(
+                (int)(Position.X + SpeedX),
+                (int)(Position.Y + SpeedY)
+            );
+
+            // Проверка границ экрана
+            if (Position.X - Radius <= 0 || Position.X + Radius >= 800)
+            {
+                SpeedX = -SpeedX;
+
+            }
+            if (Position.Y - Radius <= 0)
+            {
+                SpeedY = -SpeedY;
+            }
+        }
+
+        public void BounceVertical() => SpeedY = -SpeedY;
+
+        public void BounceHorizontal() => SpeedX = -SpeedX;
+
+        public void Draw(Graphics g)
+        {
+            g.FillEllipse(Brushes.White, Bounds);
+        }
     }
 }

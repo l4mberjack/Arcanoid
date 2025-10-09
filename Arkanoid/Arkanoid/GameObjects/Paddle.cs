@@ -1,5 +1,4 @@
-﻿
-using Arkanoid.Interfaces;
+﻿using Arkanoid.Interfaces;
 
 namespace Arkanoid.GameObjects
 {
@@ -8,28 +7,47 @@ namespace Arkanoid.GameObjects
     /// </summary>
     public class Paddle : IGameObject
     {
-        private Point point;
+        /// <summary>
+        /// Позиция платформы
+        /// </summary>
+        public Point Position { get; private set; }
 
         /// <summary>
-        /// Позиция платформы по X
+        /// Размер платформы
         /// </summary>
-        public int PositionX { get; set; }
+        public Size Size { get; } = new Size(100, 15);
 
         /// <summary>
-        /// Позиция платформы по Y
+        /// Скорость платформы
         /// </summary>
-        public int PositionY { get; set; }
+        public int Speed { get; } = 10;
 
-        public Rectangle Bounds => throw new NotImplementedException();
+        /// <summary>
+        /// Границы платформы
+        /// </summary>
+        public Rectangle Bounds => new Rectangle(Position, Size);
 
         public Paddle(Point point)
         {
-            this.point = point;
-            PositionX = point.X;
-            PositionY = point.Y;
+            Position = point;
         }
 
-        public void Update() => throw new NotImplementedException();
-        public void Draw(Graphics g) => throw new NotImplementedException();
+        public void Update() { }
+
+        public void Draw(Graphics g)
+        {
+            g.FillRectangle(Brushes.LightBlue, Bounds);
+        }
+
+        public void MoveTo(int mouseX)
+        {
+            // Центр платформы по X должен совпадать с положением мыши
+            int newX = mouseX - Size.Width / 2;
+
+            // Ограничение по размеру окна
+            newX = Math.Max(0, Math.Min(newX, 800 - Size.Width));
+
+            Position = new Point(newX, Position.Y);
+        }
     }
 }

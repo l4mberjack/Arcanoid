@@ -1,6 +1,6 @@
 ﻿namespace Arkanoid.Interfaces
 {
-    internal interface IGameObject
+    public interface IGameObject
     {
         void Update();
 

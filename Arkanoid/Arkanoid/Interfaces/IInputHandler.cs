@@ -3,7 +3,7 @@
     /// <summary>
     /// Обработчик событий мыши
     /// </summary>
-    internal interface IInputHandler
+    public interface IInputHandler
     {
         void HandleMouseMove(Point mousePosition);
 

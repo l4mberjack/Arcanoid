@@ -1,6 +1,6 @@
 ﻿namespace Arkanoid.Interfaces
 {
-    internal interface IGameEngine
+    public interface IGameEngine
     {
         IEnumerable<IGameObject> Objects { get; }
 
