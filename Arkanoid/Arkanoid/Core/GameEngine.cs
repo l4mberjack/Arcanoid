@@ -21,6 +21,9 @@ namespace Arkanoid.Core
 
         public bool isRunning = false;
 
+        /// <summary>
+        /// Конструктор движка игры
+        /// </summary>
         public GameEngine(int formWidth, int formHeight)
         {
             paddle = new Paddle(new Point(formWidth / 2 - 50, formHeight - 50));
@@ -33,6 +36,9 @@ namespace Arkanoid.Core
             CreateBricks(formWidth);
         }
 
+        /// <summary>
+        /// Запуск игры
+        /// </summary>
         public void Start() => isRunning = true;
 
         public void Reset(int formWidth, int formHeight)
@@ -50,6 +56,9 @@ namespace Arkanoid.Core
             CreateBricks(formWidth);
         }
 
+        /// <summary>
+        /// Проверка хода игры, обновление блоков
+        /// </summary>
         public void Update(int formWidth, int formHeight)
         {
             if (!isRunning)
@@ -73,6 +82,9 @@ namespace Arkanoid.Core
             }
         }
 
+        /// <summary>
+        /// Движение платформы
+        /// </summary>
         public void MovePaddle(int mouseX) => paddle.MoveTo(mouseX);
 
         private void CreateBricks(int formWidth)

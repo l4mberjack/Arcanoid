@@ -34,11 +34,18 @@ namespace Arkanoid.GameObjects
             Radius * 2
         );
 
+        /// <summary>
+        /// Конструктор мяча
+        /// </summary>
+        /// <param name="start"></param>
         public Ball(Point start)
         {
             Position = start;
         }
 
+        /// <summary>
+        /// Обновление позиции мяча
+        /// </summary>
         public void Update()
         {
             // Движение мяча
@@ -48,10 +55,16 @@ namespace Arkanoid.GameObjects
             );
         }
 
+        /// <summary>
+        /// Вертикальный отскок
+        /// </summary>
         public void BounceVertical() => SpeedY = -SpeedY;
 
         public void BounceHorizontal() => SpeedX = -SpeedX;
 
+        /// <summary>
+        /// Отрисовка мяча
+        /// </summary>
         public void Draw(Graphics g)
         {
             g.FillEllipse(Brushes.DarkSalmon, Bounds);

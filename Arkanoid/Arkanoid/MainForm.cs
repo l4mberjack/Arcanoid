@@ -3,6 +3,9 @@ using Arkanoid.GameObjects;
 
 namespace Arkanoid
 {
+    /// <summary>
+    /// Игровая форма
+    /// </summary>
     public partial class MainForm : Form
     {
         private System.Windows.Forms.Timer timer = null!;

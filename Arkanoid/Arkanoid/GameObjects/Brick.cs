@@ -22,15 +22,27 @@ namespace Arkanoid.GameObjects
         /// </summary>
         public int HealthPoint { get; set; } = 1;
 
+        /// <summary>
+        /// Позиция кирпича
+        /// </summary>
         public Point Position { get; private set; }
 
+        /// <summary>
+        /// Границы кирпича
+        /// </summary>
         public Rectangle Bounds => new Rectangle(Position, Size);
 
+        /// <summary>
+        /// Конструктор кирпича
+        /// </summary>
         public Brick(Point position)
         {
             Position = position;
         }
 
+        /// <summary>
+        /// Отрисовка кирпича
+        /// </summary>
         public void Draw(Graphics g)
         {
             using var brush = new SolidBrush(Color);

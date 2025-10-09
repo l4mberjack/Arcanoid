@@ -27,6 +27,10 @@ namespace Arkanoid.GameObjects
         /// </summary>
         public Rectangle Bounds => new Rectangle(Position, Size);
 
+
+        /// <summary>
+        /// Конструктор платформы
+        /// </summary>
         public Paddle(Point point)
         {
             Position = point;
@@ -39,6 +43,9 @@ namespace Arkanoid.GameObjects
             g.FillRectangle(Brushes.CadetBlue, Bounds);
         }
 
+        /// <summary>
+        /// Движение платформы
+        /// </summary>
         public void MoveTo(int mouseX)
         {
             // Центр платформы по X должен совпадать с положением мыши
