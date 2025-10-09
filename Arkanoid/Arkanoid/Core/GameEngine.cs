@@ -1,13 +1,11 @@
 ﻿using Arkanoid.GameObjects;
 using Arkanoid.Interfaces;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
 
 namespace Arkanoid.Core
 {
-    /// <summary>
-    /// Основной движок игры.
-    /// Отвечает за обновление объектов, обработку столкновений
-    /// и управлением состояний игры
-    /// </summary>
     public class GameEngine : IGameEngine
     {
         public IEnumerable<IGameObject> Objects => objects;
@@ -18,74 +16,69 @@ namespace Arkanoid.Core
         private Paddle paddle;
         private Ball ball;
 
-        private bool isRunning = false;
+        public bool isRunning = false;
 
-        public GameEngine()
+        public GameEngine() { }
+
+        public void Start() => isRunning = true;
+
+        public void Reset(int formWidth, int formHeight)
         {
-            paddle = new Paddle(new Point(350, 550));
-            ball = new Ball(new Point(390, 540));
+            objects.Clear();
+            bricks.Clear();
+            isRunning = false;
+
+            paddle = new Paddle(new Point(formWidth / 2 - 50, formHeight - 50));
+            ball = new Ball(new Point(formWidth / 2, formHeight - 70));
 
             objects.Add(paddle);
             objects.Add(ball);
-            CreateBricks();
+
+            CreateBricks(formWidth);
         }
 
-        private void CreateBricks()
+        public void Update(int formWidth, int formHeight)
         {
-            var startX = 50;
-            var startY = 50;
+            if (!isRunning)
+            {
+                return;
+            }
+
+            foreach (var obj in objects)
+            {
+                obj.Update();
+            }
+
+            CheckCollisions(formWidth, formHeight);
+            RemoveDestroyedBricks();
+        }
+
+        public void MovePaddle(int mouseX) => paddle.MoveTo(mouseX);
+
+        private void CreateBricks(int formWidth)
+        {
+            var startX = 5;
+            var startY = 0;
             var spacing = 5;
 
-            for (var row = 0; row < 5; row++)
+            var brickWidth = 60;
+            var brickHeight = 20;
+
+            var bricksPerRow = formWidth / (brickWidth + spacing);
+
+            for (int row = 0; row < 6; row++)
             {
-                for (var col = 0; col < 10; col++)
+                for (int col = 0; col < bricksPerRow; col++)
                 {
                     var brick = new Brick(new Point(
-                        startX + col * (60 + spacing),
-                        startY + row * (20 + spacing)
+                        startX + col * (brickWidth + spacing),
+                        startY + row * (brickHeight + spacing)
                     ));
 
                     bricks.Add(brick);
                     objects.Add(brick);
                 }
             }
-        }
-
-        /// <summary>
-        /// Запуск игры
-        /// </summary>
-        public void Start() => isRunning = true;
-
-        public void Reset()
-        {
-            objects.Clear();
-            bricks.Clear();
-            isRunning = false;
-
-            paddle.MoveTo(350);
-            ball = new Ball(new Point(390, 540));
-
-            objects.Add(paddle);
-            objects.Add(ball);
-            CreateBricks();
-        }
-
-        public void Update()
-        {
-            if (!isRunning)
-            {
-
-                return;
-            }
-
-            foreach (var obj in objects)
-            {
-
-                obj.Update();
-            }
-
-            CheckCollisions();
-            RemoveDestroyedBricks();
         }
 
         private void RemoveDestroyedBricks()
@@ -96,6 +89,40 @@ namespace Arkanoid.Core
                 objects.Remove(brick);
             }
         }
-        private void CheckCollisions() => throw new NotImplementedException();
+
+        private void CheckCollisions(int formWidth, int formHeight)
+        {
+            if (ball.Bounds.IntersectsWith(paddle.Bounds))
+            {
+                ball.BounceVertical();
+            }
+
+            foreach (var brick in bricks)
+            {
+                if (ball.Bounds.IntersectsWith(brick.Bounds))
+                {
+                    ball.BounceVertical();
+                    brick.HealthPoint--;
+                    break;
+                }
+            }
+
+            // Мяч упал ниже экрана — сброс игры
+            if (ball.Bounds.Bottom >= formHeight)
+            {
+                isRunning = false;
+                Reset(formWidth, formHeight);
+            }
+
+            // Проверка границ
+            if (ball.Bounds.Left <= 0 || ball.Bounds.Right >= formWidth)
+            {
+                ball.BounceHorizontal();
+            }
+            if (ball.Bounds.Top <= 0)
+            {
+                ball.BounceVertical();
+            }
+        }
     }
 }

@@ -48,7 +48,7 @@ namespace Arkanoid.GameObjects
             );
 
             // Проверка границ экрана
-            if (Position.X - Radius <= 0 || Position.X + Radius >= 800)
+            if (Position.X - Radius <= 5 || Position.X + Radius >= 780)
             {
                 SpeedX = -SpeedX;
 
@@ -65,7 +65,7 @@ namespace Arkanoid.GameObjects
 
         public void Draw(Graphics g)
         {
-            g.FillEllipse(Brushes.White, Bounds);
+            g.FillEllipse(Brushes.Black, Bounds);
         }
     }
 }

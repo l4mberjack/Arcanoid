@@ -36,7 +36,7 @@ namespace Arkanoid.GameObjects
 
         public void Draw(Graphics g)
         {
-            g.FillRectangle(Brushes.LightBlue, Bounds);
+            g.FillRectangle(Brushes.CadetBlue, Bounds);
         }
 
         public void MoveTo(int mouseX)

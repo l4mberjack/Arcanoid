@@ -39,7 +39,7 @@
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Arkanoid";
-            Paint += MainForm_Paint;
+            Click += MainForm_Click;
             MouseMove += MainForm_MouseMove;
             ResumeLayout(false);
         }

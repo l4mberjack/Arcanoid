@@ -7,13 +7,16 @@ namespace Arkanoid
     {
         private System.Windows.Forms.Timer timer = null!;
         private GameEngine gameEngine;
+
         public MainForm()
         {
             InitializeComponent();
             DoubleBuffered = true;
+
             initTimer();
 
             gameEngine = new GameEngine();
+            gameEngine.Reset(ClientSize.Width, ClientSize.Height);
         }
 
         private void initTimer()
@@ -21,23 +24,35 @@ namespace Arkanoid
             timer = new System.Windows.Forms.Timer();
             timer.Interval = 30;
             timer.Tick += Timer_Tick;
-            timer.Start();
         }
 
         private void Timer_Tick(object? sender, EventArgs e)
         {
-            gameEngine.Update();
+            gameEngine.Update(ClientSize.Width, ClientSize.Height);
             Invalidate();
         }
 
         private void MainForm_MouseMove(object sender, MouseEventArgs e)
         {
-
+            gameEngine.MovePaddle(e.X);
+            if (!gameEngine.isRunning)
+            {
+                gameEngine.Start();
+            }
         }
 
-        private void MainForm_Paint(object sender, PaintEventArgs e)
+        protected override void OnPaint(PaintEventArgs e)
         {
+            base.OnPaint(e);
+            foreach (var obj in gameEngine.Objects)
+            {
+                obj.Draw(e.Graphics);
+            }
+        }
 
+        private void MainForm_Click(object sender, EventArgs e)
+        {
+            timer.Start();
         }
     }
 }
