@@ -49,7 +49,5 @@ namespace Arkanoid.GameObjects
             g.FillRectangle(brush, Bounds);
             g.DrawRectangle(Pens.Black, Bounds);
         }
-
-        public void Update() { }
     }
 }

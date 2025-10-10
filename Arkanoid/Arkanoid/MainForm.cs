@@ -18,6 +18,13 @@ namespace Arkanoid
             initTimer();
 
             gameEngine = new GameEngine(ClientSize.Width, ClientSize.Height);
+            gameEngine.GameWon += GameEngine_GameWon;
+        }
+
+        private void GameEngine_GameWon()
+        {
+            MessageBox.Show("Поздравляем! Вы выиграли!", "Victory");
+            gameEngine.Reset(ClientSize.Width, ClientSize.Height);
         }
 
         private void initTimer()

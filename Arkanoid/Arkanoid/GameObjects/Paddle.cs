@@ -36,8 +36,6 @@ namespace Arkanoid.GameObjects
             Position = point;
         }
 
-        public void Update() { }
-
         public void Draw(Graphics g)
         {
             g.FillRectangle(Brushes.CadetBlue, Bounds);

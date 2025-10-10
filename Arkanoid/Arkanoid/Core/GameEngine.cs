@@ -13,29 +13,23 @@ namespace Arkanoid.Core
         private List<IGameObject> objects = new();
         private List<Brick> bricks = new();
 
-        private Paddle paddle;
-        private Ball ball;
+        private Paddle paddle = null!;
+        private Ball ball = null!;
 
         public bool isRunning = false;
+
+        public event Action? GameWon;
 
         /// <summary>
         /// Конструктор движка игры
         /// </summary>
         public GameEngine(int formWidth, int formHeight)
         {
-            paddle = new Paddle(new Point(formWidth / 2 - 50, formHeight - 50));
-
-            ball = new Ball(new Point(formWidth / 2, formHeight - 70));
-
-            objects.Add(paddle);
-            objects.Add(ball);
+            InitObjects(formWidth, formHeight);
 
             CreateBricks(formWidth);
         }
 
-        /// <summary>
-        /// Запуск игры
-        /// </summary>
         public void Start() => isRunning = true;
 
         public void Reset(int formWidth, int formHeight)
@@ -44,18 +38,20 @@ namespace Arkanoid.Core
             bricks.Clear();
             isRunning = false;
 
+            InitObjects(formWidth, formHeight);
+
+            CreateBricks(formWidth);
+        }
+
+        private void InitObjects(int formWidth, int formHeight)
+        {
             paddle = new Paddle(new Point(formWidth / 2 - 50, formHeight - 50));
             ball = new Ball(new Point(formWidth / 2, formHeight - 70));
 
             objects.Add(paddle);
             objects.Add(ball);
-
-            CreateBricks(formWidth);
         }
 
-        /// <summary>
-        /// Проверка хода игры, обновление блоков
-        /// </summary>
         public void Update(int formWidth, int formHeight)
         {
             if (!isRunning)
@@ -63,7 +59,7 @@ namespace Arkanoid.Core
                 return;
             }
 
-            foreach (var obj in objects)
+            foreach (var obj in objects.OfType<IUpdatable>())
             {
                 obj.Update();
             }
@@ -74,14 +70,10 @@ namespace Arkanoid.Core
             if (bricks.Count == 0)
             {
                 isRunning = false;
-                MessageBox.Show("Поздравляем! Вы выиграли!", "Victory");
-                Reset(formWidth, formHeight);
+                GameWon?.Invoke();
             }
         }
 
-        /// <summary>
-        /// Движение платформы
-        /// </summary>
         public void MovePaddle(int mouseX) => paddle.MoveTo(mouseX);
 
         private void CreateBricks(int formWidth)
@@ -110,15 +102,21 @@ namespace Arkanoid.Core
             }
         }
 
+        /// <summary>
+        /// Удаление блока
+        /// </summary>
         private void RemoveDestroyedBricks()
         {
-            foreach (var brick in bricks.Where(b => b.HealthPoint <= 0).ToList())
+            foreach (var brick in bricks.Where(b => b.HealthPoint <= 0).ToArray())
             {
                 bricks.Remove(brick);
                 objects.Remove(brick);
             }
         }
 
+        /// <summary>
+        /// Проверка колизий
+        /// </summary>
         private void CheckCollisions(int formWidth, int formHeight)
         {
             if (ball.Bounds.IntersectsWith(paddle.Bounds))

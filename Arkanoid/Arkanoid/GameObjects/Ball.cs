@@ -5,7 +5,7 @@ namespace Arkanoid.GameObjects
     /// <summary>
     /// Мяч, отскакивающий от стен, платформы и блоков игры
     /// </summary>
-    public class Ball : IGameObject
+    public class Ball : IGameObject, IUpdatable
     {
         /// <summary>
         /// Позиция мяча
